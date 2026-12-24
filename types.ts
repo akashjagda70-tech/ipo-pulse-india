@@ -1,0 +1,23 @@
+export type IpoStatus = "upcoming" | "open" | "closed" | "listed";
+export type Ipo = {
+  id: string;
+  name: string;
+  symbol?: string;
+  category: "Mainboard" | "SME";
+  status: IpoStatus;
+  priceMin?: number;
+  priceMax?: number;
+  lotSize?: number;
+  openDate?: string;
+  closeDate?: string;
+  listingDate?: string;
+  allotmentDate?: string;
+  gmp?: number | null;
+  gmpUpdatedAt?: string | null;
+  gmpSource?: string | null;
+  subscription?: { retail?: number; nii?: number; qib?: number; total?: number };
+  registrarUrl?: string;
+  companyWebsite?: string;
+  description?: string;
+};
+export type IpoFeed = { updatedAt: string; source: string; ipos: Ipo[]; liveGmpAvailable: boolean };
